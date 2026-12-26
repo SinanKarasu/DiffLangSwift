@@ -1,0 +1,40 @@
+// Families of plane curves, with the parametrizations of Gray's Chapters 1 and 2.
+// Gray's `ellipse[a_, b_][t_] := ...` is a map that returns a map.
+let E2 = Euclidean(2)
+let plane = cartesian(E2)
+
+map parabola(a: Real)(t: Real) → E2 = coordinates(plane, [2*a*t, a*t^2])
+map ellipse(a: Real, b: Real)(t: Real) → E2 = coordinates(plane, [a*cos(t), b*sin(t)])
+map hyperbola(a: Real, b: Real)(t: Real) → E2 = coordinates(plane, [a*cosh(t), b*sinh(t)])
+map spiral(a: Real, b: Real)(t: Real) → E2 = coordinates(plane, [a*exp(b*t)*cos(t), a*exp(b*t)*sin(t)])
+map astroid(a: Real)(t: Real) → E2 = coordinates(plane, [a*cos(t)^3, a*sin(t)^3])
+map cycloid(a: Real, b: Real)(t: Real) → E2 = coordinates(plane, [a*t - b*sin(t), a - b*cos(t)])
+map lemniscate(a: Real)(t: Real) → E2 =
+  coordinates(plane, [a*cos(t)/(1 + sin(t)^2), a*sin(t)*cos(t)/(1 + sin(t)^2)])
+map cardioid(a: Real)(t: Real) → E2 = coordinates(plane, [2*a*(1 + cos(t))*cos(t), 2*a*(1 + cos(t))*sin(t)])
+map catenary(a: Real)(t: Real) → E2 = coordinates(plane, [a*cosh(t/a), t])
+map cissoid(a: Real)(t: Real) → E2 = coordinates(plane, [2*a*t^2/(1 + t^2), 2*a*t^3/(1 + t^2)])
+let J = interval(0, π)
+map tractrix(a: Real)(t: J) → E2 = coordinates(plane, [a*sin(t), a*(cos(t) + log(tan(t/2)))])
+
+// A member is an ordinary curve, with a name of its own.
+let γ = ellipse(3, 2)
+let start = γ(0)
+let κEllipse = curvature(γ, 0)
+let κHyperbola = curvature(hyperbola(3, 2), 0)
+let κSpiral = curvature(spiral(1, 1/5), 2)
+let κLemniscate = curvature(lemniscate(2), 0)
+let κTractrix = curvature(tractrix(1), 1)
+
+// The curvature of a member is a function too.
+let κCissoid = curvature(cissoid(1))
+let atOne = κCissoid(1)
+
+// A parabola and a catenary with the same curvature at the vertex.
+let κParabola = curvature(parabola(1), 0)
+let κCatenary = curvature(catenary(2), 0)
+
+let lengthOfArch = arcLength(cycloid(1, 1), 0, 2*π)
+let lengthOfCardioid = arcLength(cardioid(1), 0, 2*π)
+let lengthOfAstroid = arcLength(astroid(1), 0, 2*π)
+let lengthOfCatenary = arcLength(catenary(2), 0, 2)

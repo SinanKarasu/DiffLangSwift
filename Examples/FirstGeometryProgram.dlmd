@@ -1,0 +1,42 @@
+# First DiffLang geometry program
+
+This manuscript uses the canonical geometry evaluator. Code is explicitly run;
+the surrounding Markdown and LaTeX are document content.
+
+## A chart function
+
+Let \(M\) have a chart with coordinates \((x,y,z)\), with \(z>0\).
+Define \(f(x,y,z)=x+y^2+z^3\). At \((1,2,3)\), its value is 32.
+
+```difflang
+manifold M dimension 3
+chart std on M coordinates (x, y, z in (0, ∞))
+map f on std = x + y^2 + z^3
+let p = coordinates(std, [1, 2, 3])
+let answer = f(p)
+answer
+```
+
+## A curve in a Euclidean manifold
+
+Now let \(\gamma(t)=(t,t^2)\) in \(\mathbb{R}^2\). Each cell below is
+self-contained. Its numerical differential should be approximately
+\((1,2)^{\mathsf T}\) at \(t=1\); its speed is \(\sqrt5\), and its signed
+curvature is \(2/5^{3/2}\).
+
+```difflang
+let E2 = Euclidean(2)
+let c = cartesian(E2)
+map γ(t: Real) → E2 = coordinates(c, [t, t^2])
+let p = γ(1)
+let Dγ = differential(γ, 1)
+let v = velocity(γ, 1)
+let s = speed(γ, 1)
+let κ = curvature(γ, 1)
+plot(γ, window = [-2, 2], samples = 17)
+```
+
+The reference implementation uses binary64 central differences. Results depend
+on step size and conditioning; they are approximations, not symbolic proofs.
+The plot result contains typed samples for a renderer. A native plot view is a
+separate host integration step.

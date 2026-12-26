@@ -1,0 +1,53 @@
+// Curves in the plane and in space: the acceptance examples of the manifold plan.
+let E2 = Euclidean(2)
+let plane = cartesian(E2)
+let E3 = Euclidean(3)
+let space = cartesian(E3)
+
+let R = 2
+map line(t: Real) → E2 = coordinates(plane, [t, 0])
+map circle(t: Real) → E2 = coordinates(plane, [R*cos(t), R*sin(t)])
+map reversed(t: Real) → E2 = circle(-t)
+map parabola(t: Real) → E2 = coordinates(plane, [t, t^2])
+map cusp(t: Real) → E2 = coordinates(plane, [t^2, t^3])
+
+// With one argument these are functions of the parameter, shown as formulas.
+let κLine = curvature(line)
+let κParabola = curvature(parabola)
+let speedOfParabola = speed(parabola)
+
+let κCircle = curvature(circle, 1)
+let κReversed = curvature(reversed, 1)
+let lengthOfCircle = arcLength(circle, 0, 2*π)
+let lengthOfParabola = arcLength(parabola, 0, 1)
+
+// The frame at a point: T, and JT a quarter turn ahead of it.
+let T = unitTangent(parabola, 1)
+let N = complexStructure(T)
+let acceleration1 = acceleration(parabola, 1)
+let normalPart = dot(acceleration1, N)
+
+// The plane inside space keeps length and unsigned curvature.
+map ι(p: E2) → E3 = coordinates(space, [components(plane, p)[0], components(plane, p)[1], 0])
+map circleInSpace(t: Real) → E3 = ι(circle(t))
+let κInSpace = curvature(circleInSpace, 1)
+
+let a = 3
+let b = 4
+map helix(t: Real) → E3 = coordinates(space, [a*cos(t), a*sin(t), b*t])
+let speedOfHelix = speed(helix, 1)
+let κHelix = curvature(helix, 1)
+let τHelix = torsion(helix, 1)
+
+// The same circle in polar coordinates, where it is r = R.
+open Cut on plane where y ≠ 0 || x < 0
+chart polar on Cut coordinates (r in (0, ∞), φ in (0, 2*π))
+transition polar → plane = [r*cos(φ), r*sin(φ)]
+  inverse [sqrt(x^2 + y^2), π - atan2(y, -x)]
+let I = interval(0, 2*π)
+map polarCircle(t: I) → E2 = coordinates(polar, [R, t])
+let velocityInPolar = velocity(polarCircle, 1)
+let speedFromPolar = speed(polarCircle, 1)
+let κFromPolar = curvature(polarCircle, 1)
+let lengthFromPolar = arcLength(polarCircle, 0, 2*π)
+let polarMetric = metricMatrix(polar, polarCircle(1))

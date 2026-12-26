@@ -1,0 +1,14 @@
+function square(x)
+    return x * x
+end function
+
+sub announce(label, value)
+    print label, value
+end sub
+
+program main
+    let side = 12
+    let area = square(side)
+    announce("square(12) =", area)
+    print "DiffLang program complete."
+end program

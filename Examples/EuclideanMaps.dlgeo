@@ -1,0 +1,30 @@
+// Unicode source; explicit charts distinguish points from coordinate arrays.
+let E2 = Euclidean(2)
+let plane = cartesian(E2)
+let E3 = Euclidean(3)
+let space = cartesian(E3)
+
+map parabola(t: Real) -> E2 = coordinates(plane, [t, t^2])
+map circle(t: Real) → E2 = coordinates(plane, [cos(t), sin(t)])
+map helix(t: Real) -> E3 = coordinates(space, [cos(t), sin(t), t])
+
+let p = parabola(1)
+let v = tangentVector(plane, p, [1, 2])
+let shifted = p + v
+let displacement = shifted - p
+let lengthOfV = norm(v)
+
+var selectedParameter = 0
+selectedParameter = 1
+let selectedPoint = circle(selectedParameter)
+
+// Reference derivatives use central differences; these are approximate values.
+let Dγ = differential(parabola, 1)
+let Jγ = jacobian(parabola, 1)
+let tangentAt1 = velocity(parabola, 1)
+let speedAt1 = speed(parabola, 1)
+let κ = curvature(parabola, 1)
+
+plot(parabola, window = [-2, 2], samples = 17)
+plot(circle, window = [0, 2*pi], samples = 17)
+plot(helix, window = [0, 2*π], samples = 17)

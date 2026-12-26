@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:;">
+  <link rel="stylesheet" href="KaTeX/katex.min.css">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f8f7f4;
+      --ink: #242321;
+      --muted: #706e68;
+      --line: #ddd9d0;
+      --accent: #3478c7;
+      --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+      --code: #efede7;
+      --cell: #f1efe9;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #20211f;
+        --ink: #f1f0ea;
+        --muted: #a9a79f;
+        --line: #44443f;
+        --accent: #70a9ee;
+        --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
+        --code: #2c2d2a;
+        --cell: #282925;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--page); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Charter, "New York", "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1.58;
+    }
+
+    #document {
+      width: min(820px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: 42px 0 160px;
+    }
+
+    .document-block {
+      position: relative;
+      border-left: 3px solid transparent;
+      border-radius: 5px;
+      margin: 0 -18px;
+      padding: 1px 18px;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .document-block:hover {
+      background: var(--accent-soft);
+    }
+
+    .document-block.active-source {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    h1 { font-size: 2.15rem; margin: 0 0 1.2rem; }
+    h2 { font-size: 1.45rem; margin: 2.2rem 0 .6rem; }
+    h3 { font-size: 1.15rem; margin: 1.7rem 0 .5rem; }
+    p { margin: .75rem 0; }
+    ul, ol { padding-left: 1.5rem; }
+
+    blockquote {
+      margin: 1.2rem 0;
+      padding: .25rem 1.1rem;
+      border-left: 4px solid var(--line);
+      color: var(--muted);
+    }
+
+    code, pre {
+      font-family: "SFMono-Regular", Menlo, monospace;
+      font-size: .86em;
+    }
+
+    :not(pre) > code {
+      padding: .15rem .35rem;
+      border-radius: 4px;
+      background: var(--code);
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--code);
+    }
+
+    a { color: var(--accent); }
+
+    .math-inline {
+      white-space: nowrap;
+    }
+
+    .math-display {
+      overflow-x: auto;
+      margin: 1.35rem 0;
+      padding: 1.1rem .5rem;
+      text-align: center;
+    }
+
+    .katex-error {
+      color: #e5534b;
+      font-family: "SFMono-Regular", Menlo, monospace;
+      font-size: .88em;
+    }
+
+    .code-cell {
+      margin: 1.35rem 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--cell);
+    }
+
+    .code-cell header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .5rem .75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .cell-language {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .run-cell {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: .25rem .65rem;
+      color: var(--ink);
+      background: var(--page);
+      font: 600 .75rem -apple-system, BlinkMacSystemFont, sans-serif;
+      cursor: pointer;
+    }
+
+    .run-cell:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .code-cell pre {
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .cell-output {
+      padding: .7rem 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font: .78rem "SFMono-Regular", Menlo, monospace;
+      white-space: pre-wrap;
+    }
+
+    .directive {
+      margin: 1rem 0;
+      padding: .8rem 1rem;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: var(--accent-soft);
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+  <script src="KaTeX/katex.min.js"></script>
+</head>
+<body>
+  <main id="document"></main>
+  <script>
+    (() => {
+      const root = document.getElementById("document");
+
+      function post(message) {
+        const bridge = window.webkit?.messageHandlers?.authoring;
+        if (bridge) bridge.postMessage(message);
+      }
+
+      function typeset(scope) {
+        scope.querySelectorAll("[data-tex]").forEach(element => {
+          const source = element.dataset.tex || "";
+          try {
+            katex.render(source, element, {
+              displayMode: element.classList.contains("math-display"),
+              output: "htmlAndMathml",
+              throwOnError: false,
+              trust: false,
+              strict: "warn",
+              maxExpand: 1000,
+              maxSize: 50,
+              macros: window.authoring.macros
+            });
+          } catch (error) {
+            element.classList.add("katex-error");
+            element.textContent = source;
+            element.title = String(error);
+          }
+        });
+      }
+
+      root.addEventListener("click", event => {
+        const runButton = event.target.closest(".run-cell");
+        if (runButton) {
+          event.stopPropagation();
+          post({ action: "run", id: runButton.dataset.cellId });
+          return;
+        }
+
+        const block = event.target.closest(".document-block");
+        if (block) {
+          post({ action: "select", line: Number(block.dataset.startLine) });
+        }
+      });
+
+      window.authoring = {
+        cellOutputs: {},
+
+        macros: {
+          "\\Ric": "\\operatorname{Ric}",
+          "\\Scal": "\\operatorname{Scal}"
+        },
+
+        updateBlocks(blocks) {
+          const retained = new Set();
+
+          blocks.forEach(block => {
+            retained.add(block.id);
+            let section = document.getElementById(block.id);
+            if (!section) {
+              section = document.createElement("section");
+              section.id = block.id;
+              section.className = "document-block";
+            }
+
+            section.dataset.startLine = String(block.startLine);
+            section.dataset.endLine = String(block.endLine);
+            section.dataset.kind = block.kind;
+
+            if (section.dataset.html !== block.html) {
+              section.dataset.html = block.html;
+              section.innerHTML = block.html;
+              typeset(section);
+            }
+
+            root.appendChild(section);
+          });
+
+          Array.from(root.children).forEach(section => {
+            if (!retained.has(section.id)) section.remove();
+          });
+
+          this.applyCellOutputs();
+        },
+
+        updateCellOutputs(outputs) {
+          this.cellOutputs = outputs || {};
+          this.applyCellOutputs();
+        },
+
+        applyCellOutputs() {
+          root.querySelectorAll("[data-output-for]").forEach(element => {
+            const id = element.dataset.outputFor;
+            if (Object.prototype.hasOwnProperty.call(this.cellOutputs, id)) {
+              element.textContent = this.cellOutputs[id];
+            }
+          });
+        },
+
+        highlightLine(line) {
+          let match = null;
+          root.querySelectorAll(".document-block").forEach(section => {
+            const start = Number(section.dataset.startLine);
+            const end = Number(section.dataset.endLine);
+            const selected = line >= start && line <= end;
+            section.classList.toggle("active-source", selected);
+            if (selected && !match) match = section;
+          });
+
+          if (match) {
+            match.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          }
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+// First slice of DGTutorial1YT.ipynb: a real smooth manifold and chart.
+manifold M dimension 3
+chart std on M coordinates (x, y, z in (0, ∞))
+
+// Unicode identifiers and ASCII infinity are accepted too.
+manifold Σ dimension 2
+chart χ on Σ coordinates (u, v in (-infinity, infinity))

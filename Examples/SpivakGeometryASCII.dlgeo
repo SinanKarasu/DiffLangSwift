@@ -1,0 +1,16 @@
+// The same semantic program as SpivakGeometry.dlgeo, using ASCII notation.
+manifold M dimension n
+point p on M
+
+metric g on M
+vector X at p
+covector alpha at p
+tensor T type (1,1) at p
+scalar field f on M
+
+let X_flat = flat(g, X)
+let alpha_sharp = sharp(g, alpha)
+let df = differential(f, p)
+let gradf = grad(g, f, p)
+
+:type tensorProduct(alpha, X)

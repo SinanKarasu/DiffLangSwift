@@ -1,0 +1,16 @@
+// DiffLang's first coordinate-free, Spivak-oriented source slice.
+manifold M dimension n
+point p ∈ M
+
+metric g on M
+vector X at p
+covector α at p
+tensor T type (1,1) at p
+scalar field f on M
+
+let X♭ = ♭(g, X)
+let α♯ = ♯(g, α)
+let df = d(f, p)
+let gradf = ∇(g, f, p)
+
+:type α ⊗ X

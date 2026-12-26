@@ -1,0 +1,26 @@
+// The rest of DGTutorial1YT.ipynb: an open subset, a polar chart on it, and the
+// change of coordinates in both directions.
+manifold M dimension 3
+chart std on M coordinates (x, y, z in (0, ∞))
+map f on std = x + y^2 + z^3
+
+// M without the half-plane y = 0, x ≥ 0, where the angle would jump.
+open U on std where y ≠ 0 || x < 0
+chart polar on U coordinates (r in (0, ∞), φ in (0, 2*π), t)
+
+// atan2(y, x) would give angles in (-π, π], which is the wrong branch for φ in
+// (0, 2π). DiffLang tries the inverse at sample points and rejects that version.
+transition polar → std = [r*cos(φ), r*sin(φ), exp(t)]
+  inverse [sqrt(x^2 + y^2), π - atan2(y, -x), log(z)]
+
+let p = coordinates(polar, [2, 3*π/2, 0])
+let q = convert(std, p)
+let there = components(std, p)
+let andBack = components(polar, q)
+
+// f was defined on std, before polar existed. It is a function on M, so it takes p.
+let value = f(p)
+
+// ∂/∂φ at p, in the Cartesian basis.
+let v = tangentVector(polar, p, [0, 1, 0])
+let vInStd = components(std, v)

@@ -1,0 +1,9 @@
+// DGTutorial1YT.ipynb: manifold, positive-z chart, and its coordinate function.
+manifold M dimension 3
+chart std on M coordinates (x, y, z in (0, ∞))
+
+map f on std = x + y^2 + z^3
+let p = coordinates(std, [1, 2, 3])
+let valueAtP = f(p) // 32
+let sameValue = f(1, 2, 3)
+valueAtP
