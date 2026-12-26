@@ -33,26 +33,35 @@ product it needs:
 .product(name: "DiffLangSwiftCore", package: "DiffLangSwift")
 ```
 
-The repository does not have a license of its own yet. Third-party parts keep theirs:
-the bundled KaTeX files are under the MIT license, and so is the ANTLR Python grammar
-that the lexer started from (see `LICENSES`).
+DiffLangSwift is under the MIT license, see [LICENSE](LICENSE). Third-party parts keep
+their own: the bundled KaTeX files are under the MIT license, and so is the ANTLR Python
+grammar that the lexer started from (see `LICENSES`).
 
-## Dependencies you need beside this folder
+## Getting the sources
 
-> [!IMPORTANT]
-> A fresh clone does not build yet, because three of the four packages below are not
-> published.
+`Package.swift` looks for four packages in `../../Packages`, so clone them into this
+layout:
 
-`Package.swift` looks for them in `../../Packages`:
+```bash
+mkdir -p DiffLang/Packages DiffLang/Projects
+cd DiffLang/Packages
+git clone https://github.com/SinanKarasu/CPPSymEngine.git
+git clone https://github.com/SinanKarasu/ANTLRLanguageKit.git
+git clone https://github.com/SinanKarasu/LanguageWorkbench.git
+git clone https://github.com/SinanKarasu/JuliaCore.git
+cd ../Projects
+git clone https://github.com/SinanKarasu/DiffLangSwift.git
+cd DiffLangSwift
+```
 
-| Package | Used for | Published |
-| --- | --- | --- |
-| [CPPSymEngine](https://github.com/SinanKarasu/CPPSymEngine) | symbolic derivatives | yes |
-| ANTLRLanguageKit | editor services on top of ANTLR | not yet |
-| LanguageWorkbench | language-neutral plugin contract and views | not yet |
-| JuliaCore | running Julia cells on the Mac | not yet |
+| Package | Used for |
+| --- | --- |
+| CPPSymEngine | symbolic derivatives |
+| ANTLRLanguageKit | editor services on top of ANTLR |
+| LanguageWorkbench | language-neutral plugin contract and views |
+| JuliaCore | running Julia cells on the Mac |
 
-None of them depends on DiffLang. ANTLR and swift-markdown are fetched from GitHub.
+None of them depends on DiffLang. ANTLR and swift-markdown are fetched automatically.
 
 ## Build and test
 
