@@ -52,6 +52,16 @@ Later, integrals become maps of their upper limit. Gray's clothoids need that.
 `ellipse(a, b)(t)` was chosen over a separate kind of parameter. A member such as
 `ellipse(3, 2)` is an ordinary map, so nothing else had to learn about families.
 
+### A map on a chart can land anywhere
+
+**Status:** decided 2026-12-28, built.
+
+`map F on uv → E3 = coordinates(space, [...])` declares a map from a surface into space.
+The chart carries the domain and its ranges, so nothing else has to. The other candidate
+already worked: `map F(u: U, v: V) → E3` with two intervals. It was not chosen for
+surfaces, because it is a map of two numbers: it cannot take a point given in another
+chart. The new form can, once a transition is declared. MorphoVu's map editor writes it.
+
 ### Assignment is a statement
 
 **Status:** decided.

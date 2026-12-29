@@ -35,6 +35,7 @@ swift run difflangswift --show-geometry Examples/GrayPlaneCurves.dlgeo
 | `M = Manifold(3, 'M')` | `manifold M dimension 3` |
 | `M.chart('x y z:(0,+oo)')` | `chart std on M coordinates (x, y, z in (0, ∞))` |
 | `std.function(x+y^2+z^3)` | `map f on std = x + y^2 + z^3` |
+| `M.diff_map(N, {(uv, xyz): [...]})` | `map F on uv → E3 = coordinates(space, [...])` |
 | `M.open_subset('U', coord_def={std: (y!=0, x<0)})` | `open U on std where y ≠ 0 \|\| x < 0` |
 | `U.chart('r:(0,+oo) phi:(0,2*pi) t')` | `chart polar on U coordinates (r in (0, ∞), φ in (0, 2*π), t)` |
 | `transition_map(...)`, `set_inverse(...)` | `transition polar → std = [...] inverse [...]` |

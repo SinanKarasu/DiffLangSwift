@@ -25,7 +25,8 @@ chartTransition
 geometryMap
   : MAP identifier geometryParameterList+
     ARROW identifier ASSIGN EOL* cleanExpression
-  | MAP identifier ON identifier ASSIGN EOL* cleanExpression
+  // On a chart, the parameters are its coordinates. Without a target: Real.
+  | MAP identifier ON identifier (ARROW identifier)? ASSIGN EOL* cleanExpression
   ;
 // Several lists declare a family: ellipse(a, b) is itself a map of t.
 geometryParameterList: LPAREN EOL* geometryParameters? EOL* RPAREN;

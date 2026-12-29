@@ -97,7 +97,8 @@ let answer = f(p)
 
 The last result is 32. A chart function has its own coordinate scope. It accepts
 a point represented in that chart or one real argument per coordinate. Its
-codomain is Real in this first implementation. Coordinate names are not global
+codomain is Real unless an arrow names another, as in
+`map F on uv → E3 = coordinates(space, [u, v, u*v])`. Coordinate names are not global
 variables. Different charts may use the same names. Ranges are open intervals;
 finite numeric bounds and signed `∞`/`infinity` are supported.
 
@@ -203,7 +204,8 @@ Added 2026-12-23 for MorphoVu's formula-to-solid path:
   in plain Swift. Equal subexpressions are computed once. It agrees with the
   reference evaluator, including on where an expression is undefined.
 - `ParametricSurface` reads a surface formula and builds one kernel for the
-  position and both partial derivatives.
+  position and both partial derivatives. It also reads a map declared on the chart of
+  a surface with values in Euclidean 3-space.
 
 The `differential`, `jacobian`, `velocity`, `speed`, and `curvature` builtins
 above still use central differences.

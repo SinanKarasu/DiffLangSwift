@@ -91,7 +91,7 @@ public struct GeometryProgramParser: Sendable {
                     let body = try builder.expression(map.cleanExpression()!)
                     sourceMap = body.sourceMap
                     form = .map(name: names[0], parameters: lists.first ?? [],
-                        codomain: map.ON() == nil ? names[1] : "Real",
+                        codomain: map.ARROW() == nil ? "Real" : names[names.count - 1],
                         chart: map.ON() == nil ? nil : names[1],
                         body: body.node, laterParameters: lists.count > 1 ? Array(lists.dropFirst()) : nil)
                 } else if let value = context.cleanExpression() {

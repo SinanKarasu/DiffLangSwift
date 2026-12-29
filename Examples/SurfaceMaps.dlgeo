@@ -1,0 +1,11 @@
+// Maps from a surface into space. The chart holds the domain and its ranges.
+let E3 = Euclidean(3)
+let space = cartesian(E3)
+
+manifold T dimension 2
+chart uv on T coordinates (u, v in (0, 2*π))
+map torus on uv → E3 = coordinates(space, [
+  (1 + 0.4*cos(v))*cos(u), (1 + 0.4*cos(v))*sin(u), 0.4*sin(v)])
+
+let p = coordinates(uv, [π/2, π])
+let q = torus(p)
